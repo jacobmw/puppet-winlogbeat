@@ -1,3 +1,4 @@
+# Class: winlogbeat::config
 class winlogbeat::config {
   $winlogbeat_config = delete_undef_values({
       'beat_name'         => $winlogbeat::beat_name,

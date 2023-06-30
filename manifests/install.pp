@@ -1,3 +1,4 @@
+# Class: winlogbeat::install
 class winlogbeat::install {
   # I'd like to use chocolatey to do this install, but the package for chocolatey is
   # failing for updates and seems rather unpredictable at the moment. We may revisit
