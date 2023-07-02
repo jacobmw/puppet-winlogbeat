@@ -40,7 +40,7 @@
 # @param event_logs_merge [Boolean] Whether $event_logs should merge all hiera sources, or use simple automatic parameter lookup
 # @param proxy_address
 class winlogbeat (
-  Variant[Undef, Integer] $major_version   = undef,
+  Variant[Undef, String] $major_version    = undef,
   String $package_ensure                   = $winlogbeat::params::package_ensure,
   String $service_ensure                   = $winlogbeat::params::service_ensure,
   Boolean $service_enable                  = $winlogbeat::params::service_enable,
