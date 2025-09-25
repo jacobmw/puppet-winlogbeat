@@ -1,3 +1,4 @@
+# Class: winlogbeat::paramas
 class winlogbeat::params {
   $service_ensure       = running
   $service_enable       = true

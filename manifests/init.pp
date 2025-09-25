@@ -1,5 +1,6 @@
-# @summary
-# This class installs the Elastic winlogbeat log shipper and helps manage which logs are shipped
+# Class: winlogbeat
+# This class installs the Elastic winlogbeat log shipper and
+# helps manage which logs are shipped
 #
 # @example
 # class { 'winlogbeat':
@@ -12,20 +13,32 @@
 #   },
 # }
 #
-# @param package_ensure [String] The version parameter for the winlogbeat package
-# @param service_ensure [String] The ensure parameter on the winlogbeat service (default: running)
-# @param service_enable [String] The enable parameter on the winlogbeat service (default: true)
+# @param major_version
+# @param package_ensure The version parameter for the winlogbeat package
+# @param service_ensure The ensure parameter on the winlogbeat service (default: running)
+# @param service_enable The enable parameter on the winlogbeat service (default: true)
+# @param service_provider
 # @param registry_file [String] The registry file used to store positions, absolute or relative to working directory (default .winlogbeat.yml)
+# @param config_file
 # @param outputs [Hash] Will be converted to YAML for the required outputs section of the winlogbeat config
 # @param shipper [Hash] Will be converted to YAML to create the optional shipper section of the winlogbeat config
 # @param logging [Hash] Will be converted to YAML to create the optional logging section of the winlogbeat config
+# @param run_options
 # @param conf_template [String] The configuration template to use to generate the main winlogbeat.yml config file
 # @param download_url [String] The URL of the zip file that should be downloaded to install winlogbeat
 # @param install_dir [String] Where winlogbeat should be installed
 # @param tmp_dir [String] Where winlogbeat should be temporarily downloaded to so it can be installed
+# @param use_generic_template
+# @param beat_name
+# @param tags
+# @param queue_size
+# @param max_procs
+# @param fields
+# @param fields_under_root
+# @param metrics
 # @param event_logs [Hash] Event_logs that will be forwarded.
 # @param event_logs_merge [Boolean] Whether $event_logs should merge all hiera sources, or use simple automatic parameter lookup
-
+# @param proxy_address
 class winlogbeat (
   Optional[String[1]]                         $major_version        = undef,
   Stdlib::Ensure::Package                     $package_ensure       = $winlogbeat::params::package_ensure,
